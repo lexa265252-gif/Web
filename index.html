@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Газовые котлы и водоснабжение | Мастер-Профи</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* header */
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #facc15;
+        }
+        .logo span {
+            color: white;
+            font-weight: 300;
+        }
+        .header-phone {
+            background: #facc15;
+            color: #0f172a;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .header-phone:hover {
+            background: #eab308;
+            transform: scale(1.02);
+        }
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            border-bottom: 2px solid transparent;
+        }
+        nav a:hover {
+            color: #facc15;
+            border-bottom-color: #facc15;
+        }
+        .cart-icon {
+            background: #1e293b;
+            padding: 6px 14px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            cursor: pointer;
+            border: 1px solid #334155;
+        }
+        .cart-icon span {
+            background: #facc15;
+            color: #0f172a;
+            border-radius: 50%;
+            padding: 0 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        /* hero */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0;
+            border-bottom: 4px solid #facc15;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #cbd5e1;
+            margin: 16px 0 24px;
+        }
+        .btn {
+            display: inline-block;
+            background: #facc15;
+            color: #0f172a;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: #eab308;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(250,204,21,0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #facc15;
+            color: #facc15;
+        }
+        .btn-outline:hover {
+            background: #facc15;
+            color: #0f172a;
+        }
+        /* sections */
+        section {
+            padding: 60px 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #facc15;
+            margin-top: 8px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            transition: 0.25s;
+            border: 1px solid #e9edf2;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+        }
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .card-desc {
+            color: #475569;
+            font-size: 0.95rem;
+            margin: 8px 0 12px;
+        }
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .price small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .add-cart {
+            margin-top: 16px;
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+        .add-cart:hover {
+            background: #facc15;
+            color: #0f172a;
+        }
+        /* portfolio tabs */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .tab-btn {
+            padding: 10px 28px;
+            border-radius: 40px;
+            border: 2px solid #d1d5db;
+            background: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            border-color: #facc15;
+            background: #fef9e7;
+            color: #0f172a;
+        }
+        .tab-btn:hover {
+            border-color: #facc15;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .portfolio-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e9edf2;
+        }
+        .portfolio-item img, .portfolio-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f1f5f9;
+            display: block;
+        }
+        .portfolio-item video {
+            background: #0f172a;
+        }
+        .portfolio-meta {
+            padding: 14px 18px;
+            background: white;
+        }
+        .portfolio-meta strong {
+            display: block;
+            font-size: 1rem;
+        }
+        .portfolio-meta small {
+            color: #64748b;
+        }
+        .vk-upload-area {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 24px;
+            margin: 30px 0 10px;
+            border: 2px dashed #cbd5e1;
+        }
+        .vk-upload-area input, .vk-upload-area select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            margin: 6px 0 12px;
+            background: white;
+        }
+        .flex-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 700px) {
+            .flex-2 { grid-template-columns: 1fr; }
+            .header-flex { flex-direction: column; align-items: stretch; }
+            nav { justify-content: center; }
+        }
+        /* certificates */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 24px;
+        }
+        .cert-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #e9edf2;
+        }
+        .cert-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+        /* contact form */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 28px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        }
+        @media (max-width: 700px) {
+            .contact-wrap { grid-template-columns: 1fr; }
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid #d1d5db;
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            min-height: 120px;
+        }
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 32px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .footer-phone {
+            color: #facc15;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        /* cart modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15,23,42,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+        .cart-modal.open {
+            display: flex;
+        }
+        .cart-panel {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 28px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .cart-total {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 20px 0;
+        }
+        .close-cart {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo">🔥 Мастер<span>-Профи</span></div>
+            <nav>
+                <a href="#catalog">Котлы</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#certificates">Сертификаты</a>
+                <a href="#contact">Контакты</a>
+                <a href="tel:+79991234567" class="header-phone">📞 +7 (999) 123-45-67</a>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒 <span id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Газовые котлы и водоснабжение <br>под ключ</h1>
+            <p>Установка, обслуживание, ремонт. Работаем по Екатеринбургу и области. Все сертификаты, гарантия.</p>
+            <a href="#catalog" class="btn">Выбрать котел</a>
+            <a href="#portfolio" class="btn btn-outline" style="margin-left:12px;">Портфолио</a>
+        </div>
+    </div>
+
+    <!-- CATALOG -->
+    <section id="catalog">
+        <div class="container">
+            <h2 class="section-title">🔥 Популярные модели</h2>
+            <div class="grid-3" id="catalogGrid">
+                <!-- карточки заполняются из js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" style="background:#f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">📸 Портфолио работ</h2>
+            <p style="margin-bottom:20px; color:#475569;">Фото и видео с объектов. Загружайте свои материалы или вставляйте ссылки ВКонтакте.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="photo">📷 Фото</button>
+                <button class="tab-btn" data-tab="video">🎥 Видео</button>
+                <button class="tab-btn" data-tab="upload">⬆ Загрузить / VK</button>
+            </div>
+
+            <!-- фото -->
+            <div id="tab-photo" class="tab-content">
+                <div class="portfolio-grid" id="photoGrid"></div>
+            </div>
+            <!-- видео -->
+            <div id="tab-video" class="tab-content" style="display:none;">
+                <div class="portfolio-grid" id="videoGrid"></div>
+            </div>
+            <!-- загрузка -->
+            <div id="tab-upload" class="tab-content" style="display:none;">
+                <div class="vk-upload-area">
+                    <h4>➕ Добавить фото или видео</h4>
+                    <div class="flex-2">
+                        <div>
+                            <label>Название объекта</label>
+                            <input type="text" id="uploadTitle" placeholder="коттедж, ул. Ленина 45">
+                            <label>Тип</label>
+                            <select id="uploadType">
+                                <option value="photo">Фото</option>
+                                <option value="video">Видео</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Файл (jpg, png, mp4)</label>
+                            <input type="file" id="uploadFile" accept="image/*,video/*">
+                            <label>Или ссылка VK (необязательно)</label>
+                            <input type="text" id="uploadVkLink" placeholder="https://vk.com/...">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="addPortfolioItem()" style="margin-top:10px;">➕ Добавить в портфолио</button>
+                    <p style="font-size:0.85rem; color:#64748b; margin-top:8px;">* Файлы хранятся локально в браузере. Для постоянного хранения используйте VK ссылки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+        <div class="container">
+            <h2 class="section-title">📜 Сертификаты и лицензии</h2>
+            <div class="cert-grid" id="certGrid"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background:#f8fafc;">
+        <div class="container">
+            <h2 class="section-title">📞 Связаться со мной</h2>
+            <div class="contact-wrap">
+                <div>
+                    <p style="font-size:1.2rem; font-weight:600;">Мастер-Профи</p>
+                    <p style="margin:12px 0;"><strong>Телефон:</strong> <a href="tel:+79991234567" style="color:#0f172a;">+7 (999) 123-45-67</a></p>
+                    <p><strong>Режим работы:</strong> Ежедневно 9:00–21:00</p>
+                    <p style="margin-top:20px; color:#475569;">Заполните форму или позвоните – проконсультирую по выбору котла, системе водоснабжения, стоимости монтажа.</p>
+                    <div style="margin-top:24px;">
+                        <a href="https://vk.com/your_vk_group" target="_blank" style="background:#2787F5; color:white; padding:10px 24px; border-radius:40px; text-decoration:none; display:inline-block;">ВКонтакте</a>
+                    </div>
+                </div>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" id="formName" required placeholder="Иван">
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" id="formPhone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                    <div class="form-group">
+                        <label>Сообщение</label>
+                        <textarea id="formMsg" placeholder="Опишите задачу..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="font-size:1.4rem; font-weight:600; color:#facc15;">Мастер-Профи</p>
+            <p>Установка газовых котлов, водоснабжение, отопление под ключ</p>
+            <p style="margin:12px 0;"><a href="tel:+79991234567" class="footer-phone">📞 +7 (999) 123-45-67</a></p>
+            <p style="font-size:0.9rem; color:#94a3b8;">© 2025 Все права защищены</p>
+        </div>
+    </footer>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-panel">
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+            <h3>🛒 Корзина</h3>
+            <div id="cartItems"></div>
+            <div class="cart-total">Итого: <span id="cartTotal">0</span> ₽</div>
+            <button class="btn" style="width:100%;" onclick="checkout()">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script>
+        // ---------- DATA ----------
+        const products = [
+            { id:1, name:'Buderus Logamax U072-24K', desc:'Настенный двухконтурный, 24 кВт, до 250 м²', price:45000, img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=240&fit=crop' },
+            { id:2, name:'Vaillant turboTEC pro VUW 242/5-3', desc:'Турбированный, закрытая камера, 24 кВт', price:52000, img:'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=400&h=240&fit=crop' },
+            { id:3, name:'Protherm Пантера 25 KTV', desc:'Двухконтурный, битермический теплообменник', price:38000, img:'https://images.unsplash.com/photo-1581094794329-cd1361ddee2d?w=400&h=240&fit=crop' },
+            { id:4, name:'Viessmann Vitopend 100-W', desc:'Конденсационный, КПД 109%, 24 кВт', price:68000, img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=240&fit=crop' },
+            { id:5, name:'Navien DELUXE COAX 25K', desc:'Корейский, коаксиальный дымоход, 25 кВт', price:42000, img:'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=400&h=240&fit=crop' },
+            { id:6, name:'Lemax Премиум-12.5', desc:'Напольный одноконтурный, 12.5 кВт', price:28000, img:'https://images.unsplash.com/photo-1581094794329-cd1361ddee2d?w=400&h=240&fit=crop' }
+        ];
+
+        const certificates = [
+            { title:'Сертификат специалиста по газу', img:'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=200&h=240&fit=crop' },
+            { title:'Лицензия МЧС', img:'https://images.unsplash.com/photo-1554224154-260327c0fe09?w=200&h=240&fit=crop' },
+            { title:'Авторизованный Vaillant', img:'https://images.unsplash.com/photo-1554224155-6726b3ff8511?w=200&h=240&fit=crop' },
+            { title:'Диплом теплогазоснабжение', img:'https://images.unsplash.com/photo-1554224154-260327c0fe09?w=200&h=240&fit=crop' }
+        ];
+
+        // ---------- RENDER CATALOG ----------
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="card">
+                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-title">${p.name}</div>
+                        <div class="card-desc">${p.desc}</div>
+                        <div class="price">${p.price.toLocaleString()} ₽</div>
+                        <button class="add-cart" onclick="addToCart(${p.id})">Добавить в корзину</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---------- CART ----------
+        let cart = [];
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...item, qty: 1 });
+            updateCartUI();
+        }
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.reduce((s, c) => s + c.qty, 0);
+            const itemsDiv = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p style="color:#64748b;">Корзина пуста</p>';
+                document.getElementById('cartTotal').innerText = '0';
+                return;
+            }
+            itemsDiv.innerHTML = cart.map(c => `
+                <div class="cart-item">
+                    <span>${c.name} (${c.qty})</span>
+                    <span>${(c.price * c.qty).toLocaleString()} ₽</span>
+                    <button onclick="removeFromCart(${c.id})" style="background:none;border:none;color:#b91c1c;cursor:pointer;">✕</button>
+                </div>
+            `).join('');
+            const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+            document.getElementById('cartTotal').innerText = total.toLocaleString();
+        }
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+            if (cart.length === 0) document.getElementById('cartCount').innerText = '0';
+        }
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('open');
+            updateCartUI();
+        }
+        function checkout() {
+            if (cart.length === 0) return alert('Корзина пуста');
+            alert(`Спасибо за заказ!\nСумма: ${cart.reduce((s,c) => s + c.price * c.qty, 0).toLocaleString()} ₽\nСвяжусь с вами для уточнения деталей.`);
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // ---------- PORTFOLIO (localStorage + VK) ----------
+        let portfolioItems = JSON.parse(localStorage.getItem('portfolioItems')) || [
+            { id: 1, title: 'Установка котла, ул. Ленина 45', type: 'photo', src: 'https://images.unsplash.com/photo-1584622050111-993a426fbf0a?w=400&h=240&fit=crop', vk: '' },
+            { id: 2, title: 'Разводка водоснабжения, ул. Мира 12', type: 'photo', src: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=240&fit=crop', vk: '' },
+            { id: 3, title: 'Система отопления, пос. Кольцово', type: 'photo', src: 'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=400&h=240&fit=crop', vk: '' },
+            { id: 4, title: 'Видео: монтаж Buderus (пример)', type: 'video', src: 'https://www.w3schools.com/html/mov_bbb.mp4', vk: '' },
+            { id: 5, title: 'Видео: обзор коттеджа', type: 'video', src: 'https://www.w3schools.com/html/movie.mp4', vk: '' }
+        ];
+
+        function savePortfolio() {
+            localStorage.setItem('portfolioItems', JSON.stringify(portfolioItems));
+        }
+
+        function renderPortfolio() {
+            const photoGrid = document.getElementById('photoGrid');
+            const videoGrid = document.getElementById('videoGrid');
+            const photos = portfolioItems.filter(i => i.type === 'photo');
+            const videos = portfolioItems.filter(i => i.type === 'video');
+
+            photoGrid.innerHTML = photos.map(i => `
+                <div class="portfolio-item">
+                    <img src="${i.src}" alt="${i.title}" loading="lazy">
+                    <div class="portfolio-meta">
+                        <strong>${i.title}</strong>
+                        <small>${i.vk ? '🔗 VK' : '📁 локально'}</small>
+                        <button onclick="deletePortfolio(${i.id})" style="background:#fee2e2;border:none;border-radius:40px;padding:2px 12px;margin-top:6px;cursor:pointer;">✕ удалить</button>
+                    </div>
+                </div>
+            `).join('');
+
+            videoGrid.innerHTML = videos.map(i => `
+                <div class="portfolio-item">
+                    <video controls style="width:100%;height:200px;object-fit:cover;background:#0f172a;">
+                        <source src="${i.src}" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                    <div class="portfolio-meta">
+                        <strong>${i.title}</strong>
+                        <small>${i.vk ? '🔗 VK' : '📁 локально'}</small>
+                        <button onclick="deletePortfolio(${i.id})" style="background:#fee2e2;border:none;border-radius:40px;padding:2px 12px;margin-top:6px;cursor:pointer;">✕ удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addPortfolioItem() {
+            const title = document.getElementById('uploadTitle').value.trim() || 'Объект';
+            const type = document.getElementById('uploadType').value;
+            const fileInput = document.getElementById('uploadFile');
+            const vkLink = document.getElementById('uploadVkLink').value.trim();
+
+            if (!fileInput.files[0] && !vkLink) {
+                alert('Выберите файл или введите ссылку VK');
+                return;
+            }
+
+            const reader = new FileReader();
+            if (fileInput.files[0]) {
+                reader.onload = function(e) {
+                    const newItem = {
+                        id: Date.now() + Math.random(),
+                        title: title,
+                        type: type,
+                        src: e.target.result,
+                        vk: vkLink || ''
+                    };
+                    portfolioItems.push(newItem);
+                    savePortfolio();
+                    renderPortfolio();
+                    document.getElementById('uploadFile').value = '';
+                    document.getElementById('uploadTitle').value = '';
+                    document.getElementById('uploadVkLink').value = '';
+                    alert('Добавлено! (файл сохранён локально)');
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (vkLink) {
+                // если только ссылка VK – используем как src (превью не гарантировано)
+                const newItem = {
+                    id: Date.now() + Math.random(),
+                    title: title,
+                    type: type,
+                    src: vkLink,
+                    vk: vkLink
+                };
+                portfolioItems.push(newItem);
+                savePortfolio();
+                renderPortfolio();
+                document.getElementById('uploadTitle').value = '';
+                document.getElementById('uploadVkLink').value = '';
+                alert('Добавлено по ссылке VK (превью может не отображаться, только ссылка)');
+            }
+        }
+
+        function deletePortfolio(id) {
+            if (!confirm('Удалить этот элемент?')) return;
+            portfolioItems = portfolioItems.filter(i => i.id !== id);
+            savePortfolio();
+            renderPortfolio();
+        }
+
+        // ---------- TABS ----------
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const tab = this.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+                document.getElementById(`tab-${tab}`).style.display = 'block';
+            });
+        });
+
+        // ---------- CERTIFICATES ----------
+        function renderCerts() {
+            const grid = document.getElementById('certGrid');
+            grid.innerHTML = certificates.map(c => `
+                <div class="cert-card">
+                    <img src="${c.img}" alt="${c.title}" loading="lazy">
+                    <p style="font-weight:600; margin-top:10px;">${c.title}</p>
+                </div>
+            `).join('');
+        }
+
+        // ---------- CONTACT FORM ----------
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Я свяжусь с вами в ближайшее время.');
+            this.reset();
+        });
+
+        // ---------- INIT ----------
+        renderCatalog();
+        renderPortfolio();
+        renderCerts();
+        updateCartUI();
+
+        // если нужно показать вкладку фото по умолчанию
+        document.querySelector('.tab-btn[data-tab="photo"]').click();
+    </script>
+</body>
+</html>
